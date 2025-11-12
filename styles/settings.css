@@ -1,0 +1,307 @@
+/* 设置面板样式 */
+
+.settings-panel {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: all var(--transition-normal);
+}
+
+.settings-panel.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.settings-backdrop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: var(--bg-overlay);
+  backdrop-filter: blur(4px);
+}
+
+.settings-content {
+  position: relative;
+  width: 90%;
+  max-width: 450px;
+  max-height: 80vh;
+  background-color: var(--bg-primary);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transform: scale(0.9);
+  transition: transform var(--transition-normal);
+}
+
+.settings-panel.show .settings-content {
+  transform: scale(1);
+}
+
+/* 设置头部 */
+.settings-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--spacing-lg) var(--spacing-lg) var(--spacing-md);
+  border-bottom: 1px solid var(--border-color);
+  flex-shrink: 0;
+}
+
+.settings-header h2 {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.close-btn {
+  background-color: transparent;
+  color: var(--text-secondary);
+  border: none;
+  padding: var(--spacing-xs);
+}
+
+.close-btn:hover {
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+}
+
+/* 设置主体 */
+.settings-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--spacing-md) var(--spacing-lg) var(--spacing-lg);
+}
+
+/* 设置分组 */
+.settings-section {
+  margin-bottom: var(--spacing-xl);
+}
+
+.settings-section:last-child {
+  margin-bottom: 0;
+}
+
+.settings-section h3 {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-medium);
+  color: var(--text-primary);
+  margin: 0 0 var(--spacing-md) 0;
+  padding-bottom: var(--spacing-xs);
+  border-bottom: 1px solid var(--border-color);
+}
+
+/* 设置项目 */
+.setting-item {
+  margin-bottom: var(--spacing-md);
+}
+
+.setting-item:last-child {
+  margin-bottom: 0;
+}
+
+.setting-item label {
+  display: block;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--text-primary);
+  margin-bottom: var(--spacing-xs);
+}
+
+.setting-description {
+  font-size: var(--font-size-xs);
+  color: var(--text-muted);
+  margin: var(--spacing-xs) 0 0 0;
+  line-height: var(--line-height-relaxed);
+}
+
+/* 选择框 */
+.setting-select {
+  width: 100%;
+  padding: var(--spacing-sm) var(--spacing-md);
+  font-size: var(--font-size-sm);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.setting-select:hover {
+  border-color: var(--border-color-hover);
+  background-color: var(--bg-tertiary);
+}
+
+.setting-select:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-primary-light);
+}
+
+/* 复选框 */
+.setting-checkbox {
+  display: flex !important;
+  align-items: center;
+  gap: var(--spacing-sm);
+  cursor: pointer;
+  margin-bottom: 0 !important;
+}
+
+.setting-checkbox input[type="checkbox"] {
+  display: none;
+}
+
+.checkmark {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--border-color);
+  border-radius: var(--border-radius-sm);
+  background-color: var(--bg-secondary);
+  position: relative;
+  transition: all var(--transition-fast);
+  flex-shrink: 0;
+}
+
+.checkmark::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 6px;
+  width: 6px;
+  height: 10px;
+  border: solid var(--text-inverse);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.setting-checkbox:hover .checkmark {
+  border-color: var(--border-color-hover);
+  background-color: var(--bg-tertiary);
+}
+
+.setting-checkbox input[type="checkbox"]:checked + .checkmark {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.setting-checkbox input[type="checkbox"]:checked + .checkmark::after {
+  opacity: 1;
+}
+
+.setting-checkbox input[type="checkbox"]:focus + .checkmark {
+  box-shadow: 0 0 0 3px var(--color-primary-light);
+}
+
+/* 按钮组 */
+.setting-item .btn + .btn {
+  margin-left: var(--spacing-sm);
+}
+
+/* 消息提示 */
+.settings-message {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  padding: var(--spacing-sm) var(--spacing-md);
+  font-size: var(--font-size-sm);
+  border-radius: 0 0 var(--border-radius) var(--border-radius);
+  animation: slideInDown var(--transition-normal) ease-out;
+}
+
+.settings-message.success {
+  background-color: var(--color-success);
+  color: var(--text-inverse);
+}
+
+.settings-message.error {
+  background-color: var(--color-error);
+  color: var(--text-inverse);
+}
+
+.settings-message.info {
+  background-color: var(--color-primary);
+  color: var(--text-inverse);
+}
+
+/* 响应式 */
+@media (max-width: 480px) {
+  .settings-content {
+    width: 95%;
+    max-height: 90vh;
+  }
+  
+  .settings-header {
+    padding: var(--spacing-md);
+  }
+  
+  .settings-body {
+    padding: var(--spacing-md);
+  }
+  
+  .settings-header h2 {
+    font-size: var(--font-size-lg);
+  }
+  
+  .setting-item .btn + .btn {
+    margin-left: 0;
+    margin-top: var(--spacing-xs);
+  }
+}
+
+/* 暗色主题适配 */
+.theme-dark .settings-backdrop {
+  background-color: rgba(0, 0, 0, 0.7);
+}
+
+/* 高对比度模式 */
+@media (prefers-contrast: high) {
+  .checkmark {
+    border-width: 3px;
+  }
+  
+  .setting-select {
+    border-width: 2px;
+  }
+}
+
+/* 减少动画 */
+@media (prefers-reduced-motion: reduce) {
+  .settings-panel,
+  .settings-content,
+  .checkmark,
+  .setting-select {
+    transition: none;
+  }
+  
+  .settings-message {
+    animation: none;
+  }
+}
+
+/* 无障碍 */
+.setting-checkbox:focus-within .checkmark {
+  box-shadow: 0 0 0 3px var(--color-primary-light);
+}
+
+/* 键盘导航 */
+.setting-item:focus-within {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: var(--border-radius);
+}

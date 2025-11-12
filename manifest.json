@@ -1,0 +1,43 @@
+{
+  "manifest_version": 3,
+  "name": "书签可视化管理器",
+  "version": "1.0.0",
+  "description": "一个现代化的书签管理扩展，提供优雅的界面和强大的功能",
+  
+  "permissions": [
+    "bookmarks",
+    "storage",
+    "activeTab"
+  ],
+  
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "书签管理器",
+    "default_icon": {
+      "16": "images/icon16.png",
+      "48": "images/icon48.png",
+      "128": "images/icon128.png"
+    }
+  },
+  
+  "icons": {
+    "16": "images/icon16.png",
+    "48": "images/icon48.png",
+    "128": "images/icon128.png"
+  },
+  
+  "background": {
+    "service_worker": "background.js"
+  },
+  
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  },
+  
+  "web_accessible_resources": [
+    {
+      "resources": ["styles/*.css", "icons/*.png"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

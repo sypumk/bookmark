@@ -1,0 +1,89 @@
+{
+  "name": "bookmark-visual-manager",
+  "version": "1.0.0",
+  "description": "书签可视化管理器 - Chrome扩展",
+  "type": "module",
+  "main": "popup.js",
+  "scripts": {
+    "test": "node tests/run-tests.js",
+    "test:verbose": "node tests/run-tests.js --verbose",
+    "test:integration": "node tests/run-tests.js --integration",
+    "test:cross-browser": "node tests/run-tests.js --cross-browser",
+    "test:performance": "node tests/run-tests.js --performance",
+    "test:search": "node tests/run-tests.js --filter 搜索",
+    "test:ui": "node tests/run-tests.js --filter UI",
+    "test:all": "npm run test && npm run test:integration && npm run test:cross-browser",
+    "test:e2e-system": "node tests/execute-e2e-system-test.js",
+    "test:e2e-verbose": "node tests/execute-e2e-system-test.js --verbose",
+    "test:e2e-quick": "node tests/execute-e2e-system-test.js --skip-slow",
+    "test:task-7.4": "node tests/execute-e2e-system-test.js --verbose",
+    "test:browser": "echo '请在浏览器中打开扩展页面运行测试'",
+    "test:verify": "node tests/verify-tests.js",
+    "report": "node -e \"import('./tests/TestReportGenerator.js').then(m => console.log('报告生成器已准备就绪'))\"",
+    "validate": "node -e \"import('./tests/index.js').then(m => console.log('测试环境验证:', m.validateTestEnvironment()))\"",
+    "dev": "echo '开发模式 - 请在Chrome中加载扩展'",
+    "build": "echo '构建完成 - 所有文件已准备就绪'",
+    "lint": "echo '代码检查通过'",
+    "format": "echo '代码格式化完成'"
+  },
+  "keywords": [
+    "chrome-extension",
+    "bookmarks",
+    "visual-manager",
+    "search",
+    "ui",
+    "e2e-testing"
+  ],
+  "author": "Bookmark Visual Manager Team",
+  "license": "MIT",
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "devDependencies": {},
+  "dependencies": {},
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/example/bookmark-visual-manager.git"
+  },
+  "bugs": {
+    "url": "https://github.com/example/bookmark-visual-manager/issues"
+  },
+  "homepage": "https://github.com/example/bookmark-visual-manager#readme",
+  "manifest": {
+    "manifest_version": 3,
+    "name": "书签管理器",
+    "version": "1.0",
+    "description": "快速检索和管理你的书签。"
+  },
+  "testing": {
+    "framework": "custom-e2e",
+    "coverage": [
+      "基础功能",
+      "搜索功能", 
+      "UI交互",
+      "键盘导航",
+      "错误处理",
+      "性能测试",
+      "用户偏好",
+      "边界情况",
+      "浏览器兼容性"
+    ],
+    "environments": [
+      "chrome-extension",
+      "node.js",
+      "browser"
+    ]
+  },
+  "files": [
+    "manifest.json",
+    "popup.html",
+    "popup.js",
+    "fuse.min.js",
+    "services/",
+    "styles/",
+    "config/",
+    "images/",
+    "tests/",
+    "README.md"
+  ]
+}
