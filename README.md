@@ -359,8 +359,7 @@ A:
 
 ## 📞 联系方式
 
-- **项目主页**：[GitHub](https://github.com/sypumk/bookmark)
-- **邮箱**：[Issues](trendwolftotem@gmail.com)
+- *邮箱*:(trendwolftotem@gmail.com)
 
 ---
 
