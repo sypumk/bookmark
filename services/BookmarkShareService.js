@@ -301,20 +301,35 @@ class BookmarkShareService {
             const jsonString = JSON.stringify(shareData);
             const compressed = this.compressData(jsonString);
             
-            // 生成分享链接 (使用 base64 编码)
-            const encoded = btoa(unescape(encodeURIComponent(compressed)));
+            // 生成分享链接 (使用 base64 编码，支持 Unicode)
+            const encoded = this.encodeBase64(compressed);
             const shareUrl = `${window.location.origin}${window.location.pathname}#share=${encoded}`;
 
+            // 检查 URL 长度
+            const MAX_URL_LENGTH = 32000; // 保守估计 32KB
+            if (shareUrl.length > MAX_URL_LENGTH) {
+                const suggestedCount = Math.floor(shareData.count * MAX_URL_LENGTH / shareUrl.length);
+                throw new Error(
+                    `分享链接过长 (${(shareUrl.length / 1024).toFixed(1)} KB)，` +
+                    `建议减少到 ${suggestedCount} 个书签以内，或使用 JSON 文件分享`
+                );
+            }
+
             // 复制到剪贴板
-            await navigator.clipboard.writeText(shareUrl);
-            this.showMessage('分享链接已复制到剪贴板', 'success');
+            try {
+                await navigator.clipboard.writeText(shareUrl);
+                this.showMessage('分享链接已复制到剪贴板', 'success');
+            } catch (clipboardError) {
+                console.warn('复制到剪贴板失败:', clipboardError);
+                this.showMessage('请手动复制链接', 'warning');
+            }
 
             // 显示链接预览
             this.showShareLinkPreview(shareUrl, shareData);
 
         } catch (error) {
             console.error('生成分享链接失败:', error);
-            this.showMessage('生成分享链接失败', 'error');
+            this.showMessage(error.message || '生成分享链接失败', 'error');
         }
     }
 
@@ -338,15 +353,15 @@ class BookmarkShareService {
                 </div>
                 <div class="dialog-body">
                     <div class="share-preview">
-                        <h4>${shareData.title}</h4>
+                        <h4>${this.escapeHtml(shareData.title)}</h4>
                         <p class="share-meta">${shareData.count} 个书签 • ${new Date(shareData.createdAt).toLocaleDateString()}</p>
-                        ${shareData.description ? `<p class="share-description">${shareData.description}</p>` : ''}
+                        ${shareData.description ? `<p class="share-description">${this.escapeHtml(shareData.description)}</p>` : ''}
                     </div>
                     
                     <div class="share-url-container">
                         <label>分享链接:</label>
                         <div class="url-input-group">
-                            <input type="text" class="form-input" value="${url}" readonly>
+                            <input type="text" class="form-input" value="${this.escapeHtml(url)}" readonly>
                             <button class="btn copy-url-btn">复制</button>
                         </div>
                     </div>
@@ -650,7 +665,7 @@ class BookmarkShareService {
             }
 
             const encoded = hashMatch[1];
-            const compressed = decodeURIComponent(escape(atob(encoded)));
+            const compressed = this.decodeBase64(encoded);
             const decompressed = this.decompressData(compressed);
             const data = JSON.parse(decompressed);
 
@@ -697,9 +712,9 @@ class BookmarkShareService {
 
         content.innerHTML = `
             <div class="import-info">
-                <h5>${data.title}</h5>
+                <h5>${this.escapeHtml(data.title)}</h5>
                 <p class="import-meta">${data.bookmarks.length} 个书签 • ${new Date(data.createdAt).toLocaleDateString()}</p>
-                ${data.description ? `<p class="import-description">${data.description}</p>` : ''}
+                ${data.description ? `<p class="import-description">${this.escapeHtml(data.description)}</p>` : ''}
             </div>
             
             <div class="bookmark-list-preview">
@@ -707,8 +722,8 @@ class BookmarkShareService {
                 <ul class="preview-bookmarks">
                     ${data.bookmarks.slice(0, 5).map(bookmark => `
                         <li>
-                            <strong>${bookmark.title}</strong>
-                            <span class="bookmark-url">${bookmark.url}</span>
+                            <strong>${this.escapeHtml(bookmark.title)}</strong>
+                            <span class="bookmark-url">${this.escapeHtml(bookmark.url)}</span>
                         </li>
                     `).join('')}
                     ${data.bookmarks.length > 5 ? `<li class="more-items">还有 ${data.bookmarks.length - 5} 个书签...</li>` : ''}
@@ -814,11 +829,43 @@ class BookmarkShareService {
     }
 
     /**
-     * 压缩数据 (简单的压缩)
+     * Base64 编码（支持 Unicode）
+     */
+    encodeBase64(str) {
+        try {
+            // 使用 TextEncoder 处理 Unicode 字符
+            const bytes = new TextEncoder().encode(str);
+            const binString = Array.from(bytes, (byte) =>
+                String.fromCodePoint(byte)
+            ).join("");
+            return btoa(binString);
+        } catch (error) {
+            console.error('Base64 编码失败:', error);
+            throw new Error('数据编码失败');
+        }
+    }
+
+    /**
+     * Base64 解码（支持 Unicode）
+     */
+    decodeBase64(str) {
+        try {
+            const binString = atob(str);
+            const bytes = Uint8Array.from(binString, (m) => m.codePointAt(0));
+            return new TextDecoder().decode(bytes);
+        } catch (error) {
+            console.error('Base64 解码失败:', error);
+            throw new Error('数据解码失败');
+        }
+    }
+
+    /**
+     * 压缩数据（保持数据完整性，不做压缩）
      */
     compressData(data) {
-        // 简单的字符串压缩，实际项目中可以使用更好的压缩算法
-        return data.replace(/\s+/g, ' ').trim();
+        // 不做任何压缩，保持数据完整性
+        // 如果需要压缩，可以使用 lz-string 等库
+        return data;
     }
 
     /**
@@ -826,6 +873,16 @@ class BookmarkShareService {
      */
     decompressData(data) {
         return data;
+    }
+
+    /**
+     * HTML 转义（防止 XSS）
+     */
+    escapeHtml(text) {
+        if (!text) return '';
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
     }
 
     /**

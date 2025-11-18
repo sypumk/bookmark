@@ -2,86 +2,119 @@
 
 > 一个现代化、优雅的Chrome书签管理扩展，让书签管理变得简单高效
 
-[![Version](https://img.shields.io/badge/version-1.0.0-blue.svg)](https://github.com/yourusername/bookmark-manager)
+[![Version](https://img.shields.io/badge/version-1.0.0-blue.svg)](https://github.com/sypumk/bookmark)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Chrome](https://img.shields.io/badge/chrome-88%2B-brightgreen.svg)](https://www.google.com/chrome/)
+[![Downloads](https://img.shields.io/github/downloads/sypumk/bookmark/total.svg)](https://github.com/sypumk/bookmark/releases)
+[![Stars](https://img.shields.io/github/stars/sypumk/bookmark.svg)](https://github.com/sypumk/bookmark/stargazers)
+
+<div align="center">
+
+### 🚀 [快速安装](#-快速安装) | 📖 [使用指南](#-使用指南) | 📋 [详细安装](INSTALL.md) | 🐛 [问题反馈](https://github.com/sypumk/bookmark/issues)
+
+</div>
+
+---
+
+## 📦 快速安装
+
+### 方式一：一键安装脚本（最简单）
+
+**macOS / Linux:**
+```bash
+curl -fsSL https://raw.githubusercontent.com/sypumk/bookmark/main/install.sh | bash
+```
+
+或者手动运行：
+```bash
+git clone https://github.com/sypumk/bookmark.git
+cd bookmark
+./install.sh
+```
+
+**Windows:**
+```cmd
+git clone https://github.com/sypumk/bookmark.git
+cd bookmark
+install.bat
+```
+
+脚本会自动：
+- ✅ 克隆项目（如果需要）
+- ✅ 打开 Chrome 扩展页面
+- ✅ 复制项目路径到剪贴板
+- ✅ 显示详细的安装步骤
+
+### 方式二：手动安装
+
+```bash
+# 1. 克隆项目
+git clone https://github.com/sypumk/bookmark.git
+cd bookmark
+
+# 2. 在 Chrome 中加载
+# - 打开 chrome://extensions/
+# - 开启「开发者模式」
+# - 点击「加载已解压的扩展程序」
+# - 选择 bookmark 文件夹
+```
+
+### 方式三：从 Release 安装
+
+1. 前往 [Releases](https://github.com/sypumk/bookmark/releases) 页面
+2. 下载最新的 `bookmark-v1.0.0.zip`
+3. 解压到本地文件夹
+4. 在 Chrome 中加载（同上）
 
 ---
 
 ## ✨ 特性亮点
 
 ### 🎨 现代化界面
-- **双布局模式**：紧凑列表 / 网格卡片，随心切换
-- **5种精美主题**：浅色、深色、蓝色、绿色、自动跟随系统
-- **流畅动画**：60fps丝滑体验，可选关闭
-- **响应式设计**：完美适配各种窗口大小
-
 ### 🔍 智能搜索
-- **实时搜索**：输入即搜，300ms防抖优化
-- **模糊匹配**：支持标题和URL搜索
-- **搜索高亮**：结果一目了然
-- **空状态提示**：友好的无结果提示
-
 ### 📊 智能分类
-- **全部书签**：查看所有书签，支持编辑删除
-- **最近使用**：最近7天添加或访问的书签
-- **常用书签**：访问2次以上自动归类
-- **访问统计**：图标右上角显示访问次数徽章
-
 ### 📤 分享与导入
-- **多种分享方式**：JSON文件 / 分享链接
-- **批量导入**：支持文件拖拽和链接导入
-- **智能去重**：自动检测并跳过重复书签
-- **导入预览**：导入前可预览书签内容
-
 ### 📥 灵活导出
-- **三种格式**：JSON / HTML / CSV
-- **导出范围**：全部 / 最近 / 常用
-- **元数据选项**：可选包含访问统计
-- **导出预览**：导出前查看统计信息
-
 ### ⚙️ 个性化设置
-- **主题切换**：5种主题随心选
-- **布局切换**：紧凑/网格模式
-- **动画控制**：可开启/关闭动画效果
-- **设置同步**：自动保存到Chrome云端
 
 ---
 
 ## 🚀 快速开始
 
-### � 安开装方法
-
-#### 方法一：开发者模式安装（推荐）
-
-1. **下载项目**
-   ```bash
-   git clone https://github.com/yourusername/bookmark-manager.git
-   cd bookmark-manager
-   ```
-
-2. **打开Chrome扩展页面**
-   - 在地址栏输入：`chrome://extensions/`
-   - 或者：菜单 → 更多工具 → 扩展程序
-
-3. **启用开发者模式**
-   - 点击右上角的"开发者模式"开关
-
-4. **加载扩展**
-   - 点击"加载已解压的扩展程序"
-   - 选择项目文件夹
-   - 完成！扩展图标会出现在工具栏
-
-#### 方法二：从Chrome商店安装（即将推出）
-- 访问Chrome网上应用店
-- 搜索"书签可视化管理器"
-- 点击"添加至Chrome"
-
 ### 💻 系统要求
 
-- **浏览器**：Chrome 88+ / Edge 88+ / 其他Chromium内核浏览器
-- **系统**：Windows / macOS / Linux
-- **内存**：建议4GB+以获得最佳体验
+| 项目 | 要求 |
+|------|------|
+| 浏览器 | Chrome 88+ / Edge 88+ / Chromium 内核浏览器 |
+### 🎯 安装步骤
+
+#### 方法一：从源码安装（开发者）
+
+```bash
+# 1. 克隆仓库
+git clone https://github.com/sypumk/bookmark.git
+cd bookmark
+
+# 2. 在 Chrome 中加载
+# - 打开 chrome://extensions/
+# - 开启「开发者模式」
+# - 点击「加载已解压的扩展程序」
+# - 选择 bookmark 文件夹
+```
+
+#### 方法二：从 Release 安装（推荐）
+
+1. 访问 [Releases](https://github.com/sypumk/bookmark/releases) 页面
+2. 下载最新的 `bookmark-v1.0.0.zip`
+3. 解压到本地文件夹
+4. 在 Chrome 中加载（同上）
+
+#### 方法三：Chrome 商店安装（即将推出）
+
+```
+🔜 即将上架 Chrome Web Store
+届时可一键安装，自动更新
+```
 
 ---
 
@@ -93,7 +126,9 @@
 1. 点击浏览器工具栏的扩展图标
 2. 书签会以列表或网格形式显示
 3. 点击任意书签即可打开网站
+![alt text](<simple1.png>)
 
+![alt text](<simple2.png>)
 #### 搜索书签
 1. 在顶部搜索框输入关键词
 2. 支持搜索标题和URL
@@ -227,149 +262,6 @@
 
 ---
 
-## �️配 开发者指南
-
-### 📁 项目结构
-
-```
-bookmark-manager/
-├── manifest.json           # 扩展配置文件
-├── popup.html             # 主界面HTML
-├── popup.js               # 主逻辑脚本
-├── background.js          # 后台服务
-├── fuse.min.js           # 模糊搜索库
-├── services/              # 服务模块
-│   ├── AppearanceManager.js      # 外观管理
-│   ├── ThemeManager.js           # 主题管理
-│   ├── LayoutManager.js          # 布局管理
-│   ├── VisualEffectsManager.js   # 视觉效果
-│   ├── SettingsPanel.js          # 设置面板
-│   ├── PerformanceMonitor.js     # 性能监控
-│   ├── FaviconManager.js         # 图标管理
-│   ├── SimpleAccessTracker.js    # 访问统计
-│   └── BookmarkShareService.js   # 分享服务
-├── styles/                # 样式文件
-│   ├── variables.css             # CSS变量
-│   ├── main.css                  # 主样式
-│   ├── components.css            # 组件样式
-│   ├── animations.css            # 动画样式
-│   └── settings.css              # 设置样式
-├── config/                # 配置文件
-│   └── constants.js              # 常量定义
-├── images/                # 图标资源
-│   ├── icon16.png
-│   ├── icon48.png
-│   └── icon128.png
-└── tests/                 # 测试文件
-    └── ...
-```
-
-### 🔧 核心模块
-
-#### AppearanceManager（外观管理器）
-统一管理主题、布局、动画等外观相关功能
-```javascript
-const appearanceManager = new AppearanceManager();
-await appearanceManager.init();
-```
-
-#### ThemeManager（主题管理器）
-管理5种主题的切换和应用
-```javascript
-await appearanceManager.getThemeManager().setTheme('dark');
-```
-
-#### LayoutManager（布局管理器）
-管理紧凑和网格两种布局模式
-```javascript
-await appearanceManager.getLayoutManager().setLayout('grid');
-```
-
-#### SimpleAccessTracker（访问统计）
-记录和统计书签访问频率
-```javascript
-accessFrequencyTracker.recordAccess(url);
-const data = accessFrequencyTracker.getAccessData(url);
-```
-
-#### BookmarkShareService（分享服务）
-处理书签的分享、导入、导出功能
-```javascript
-const shareService = new BookmarkShareService();
-shareService.init();
-```
-
-### 🎨 样式系统
-
-#### CSS变量
-所有颜色、间距、字体都通过CSS变量定义，方便主题切换
-```css
-:root {
-  --color-primary: #3b82f6;
-  --spacing-sm: 8px;
-  --font-size-base: 14px;
-}
-```
-
-#### 主题切换
-通过修改根元素的data-theme属性实现
-```javascript
-document.documentElement.setAttribute('data-theme', 'dark');
-```
-
-### 🔌 Chrome API使用
-
-#### 书签API
-```javascript
-// 获取所有书签
-const bookmarks = await chrome.bookmarks.getTree();
-
-// 创建书签
-await chrome.bookmarks.create({
-  title: '标题',
-  url: 'https://example.com'
-});
-
-// 更新书签
-await chrome.bookmarks.update(id, { title: '新标题' });
-
-// 删除书签
-await chrome.bookmarks.remove(id);
-```
-
-#### 存储API
-```javascript
-// 保存设置
-await chrome.storage.sync.set({ theme: 'dark' });
-
-// 读取设置
-const result = await chrome.storage.sync.get(['theme']);
-```
-
-### 🧪 测试
-
-#### 运行测试
-```bash
-# 运行所有测试
-npm test
-
-# 运行特定测试
-npm run test:integration
-```
-
-#### 测试覆盖
-- 单元测试：核心功能模块
-- 集成测试：模块间交互
-- E2E测试：完整用户流程
-
-### 📝 代码规范
-
-- 使用ES6+语法
-- 遵循JSDoc注释规范
-- 函数命名采用驼峰命名法
-- 常量使用大写下划线命名
-- 保持代码简洁可读
-
 ### 🤝 贡献指南
 
 1. Fork本项目
@@ -452,20 +344,7 @@ A:
 
 ### 获取帮助
 - 📖 查看本文档
-- 🐛 [提交Issue](https://github.com/yourusername/bookmark-manager/issues)
-- 💬 [参与讨论](https://github.com/yourusername/bookmark-manager/discussions)
-
----
-
-## 📊 性能指标
-
-- **启动时间**：< 1秒
-- **搜索响应**：< 300ms（防抖优化）
-- **动画帧率**：60fps
-- **内存使用**：< 30MB
-- **支持书签数**：1000+（测试通过）
-
----
+- 🐛 [提交Issue](https://github.com/sypumk/bookmark/issues)
 ---
 
 ## 📄 许可证
@@ -474,26 +353,14 @@ A:
 
 ---
 
-## 🙏 致谢
-
-Kiro IDE
-
-### 技术栈
-- Chrome Extension API
-- Vanilla JavaScript (ES6+)
-- CSS3 Variables & Animations
-- Fuse.js（模糊搜索）
-
 ### 灵感来源
-感谢所有优秀的书签管理工具给予的灵感
-
+那天我点开acg网站发现万花渐欲迷人眼，一个个书签包含那么多我要收藏的游戏，当时找不到过后空悲切，不愿意再发生这种事情所以有此插件
 ---
 
 ## 📞 联系方式
 
-- **项目主页**：[GitHub](https://github.com/yourusername/bookmark-manager)
-- **问题反馈**：[Issues](https://github.com/yourusername/bookmark-manager/issues)
-- **功能建议**：[Discussions](https://github.com/yourusername/bookmark-manager/discussions)
+- **项目主页**：[GitHub](https://github.com/sypumk/bookmark)
+- **邮箱**：[Issues](trendwolftotem@gmail.com)
 
 ---
 
